@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-05-21T06:12:34.860Z",
+  "mode": "headless",
+  "workerType": "audit",
+  "model": "haiku",
+  "durationMs": 31374,
+  "executionId": "audit_1779343923486_zrca8a",
+  "success": true,
+  "findings": {
+    "vulnerabilities": [
+      {
+        "severity": "high",
+        "file": ".env.local",
+        "line": 1,
+        "description": "Hardcoded API key committed to version control. Real GOLD_API_KEY is exposed: 'goldapi-46f3df64cc5d5b072db98d6534b43c1c-io'. This key should never be committed. Anyone with access to the repository history can use this key to make API calls and consume the quota."
+      },
+      {
+        "severity": "medium",
+        "file": "next.config.ts",
+        "line": 28,
+        "description": "Content Security Policy is overly permissive. 'script-src' includes 'unsafe-eval' and 'unsafe-inline' which defeats the purpose of CSP. This allows XSS attacks to execute arbitrary scripts. Remove 'unsafe-eval' and 'unsafe-inline' for production."
+      },
+      {
+        "severity": "medium",
+        "file": "src/app/api/contact/route.ts",
+        "line": 1,
+        "description": "Contact endpoint accepts POST requests but provides no input validation, authentication, rate limiting, or CSRF protection. The endpoint returns success without processing data, making it vulnerable to spam, DoS attacks, and potential abuse as an open relay."
+      },
+      {
+        "severity": "low",
+        "file": ".claude/helpers/session.js",
+        "line": 1,
+        "description": "Session data and context stored in plain JSON files with no encryption or access control. Sensitive information (context, metrics) could be exposed if the .claude-flow directory is accessible. Consider using encrypted storage or removing sensitive data."
+      },
+      {
+        "severity": "low",
+        "file": ".claude/helpers/memory.js",
+        "line": 1,
+        "description": "Memory/context data persisted to plain JSON files. Similar to session storage, this creates a security boundary issue if the .claude-flow directory permissions are not properly restricted."
+      }
+    ],
+    "riskScore": 72,
+    "recommendations": [
+      "CRITICAL: Immediately revoke the exposed GOLD_API_KEY. Generate a new API key from goldapi.io and update .env.local locally (never commit it). Add .env.local to .gitignore",
+      "Rotate the GOLD_API_KEY before deploying to production — the one in codebase context is now compromised",
+      "Tighten CSP in next.config.ts: remove 'unsafe-eval' and 'unsafe-inline' from script-src. Use nonces or hashes for inline styles if needed",
+      "Implement input validation and rate limiting on /api/contact endpoint. Add CSRF token validation for POST requests",
+      "Add request body size limits and timeout limits to API endpoints to prevent DoS",
+      "Consider moving .claude/helpers data to an encrypted storage solution or restrict .claude-flow directory permissions to 0700",
+      "Ensure .env.local and .env.*.local are in .gitignore (check git history to remove the committed key)",
+      "Add secrets scanning to CI/CD pipeline (e.g., git-secrets, detect-secrets) to prevent future key leaks",
+      "No SQL injection detected (no database queries in codebase), but validate and escape any user input if database queries are added",
+      "No major XSS vulnerabilities detected in the provided code, but maintain input sanitization if user-generated content is rendered"
+    ]
+  },
+  "rawOutputPreview": "Based on my analysis of the codebase, here's the security assessment:\n\n```json\n{\n  \"vulnerabilities\": [\n    {\n      \"severity\": \"high\",\n      \"file\": \".env.local\",\n      \"line\": 1,\n      \"description\": \"Hardcoded API key committed to version control. Real GOLD_API_KEY is exposed: 'goldapi-46f3df64cc5d5b072db98d6534b43c1c-io'. This key should never be committed. Anyone with access to the repository history can use this key to make API calls and consume the quota.\"\n    },\n    {\n      \"severity\": \"medium\",\n      \"file\": \"next.config.ts\",\n      \"line\": 28,\n      \"description\": \"Content Security Policy is overly permissive. 'script-src' includes 'unsafe-eval' and 'unsafe-inline' which defeats the purpose of CSP. This allows XSS attacks to execute arbitrary scripts. Remove 'unsafe-eval' and 'unsafe-inline' for production.\"\n    },\n    {\n      \"severity\": \"medium\",\n      \"file\": \"src/app/api/contact/route.ts\",\n      \"line\": 1,\n      \"description\": \"Contact endpoint accepts POST requests but provides no input validation, authentication, rate limiting, or CSRF protection. The endpoint returns success without processing data, making it vulnerable to spam, DoS attacks, and potential abuse as an open relay.\"\n    },\n    {\n      \"severity\": \"low\",\n      \"file\": \".claude/helpers/session.js\",\n      \"line\": 1,\n      \"description\": \"Session data and context stored in plain JSON files with no encryption or access control. Sensitive information (context, metrics) could be exposed if the .claude-flow directory is accessible. Consider using encrypted storage or removing sensitive data.\"\n    },\n    {\n      \"severity\": \"low\",\n      \"file\": \".claude/helpers/memory.js\",\n      \"line\": 1,\n      \"description\": \"Memory/context data persisted to plain JSON files. Similar to session storage, this creates a security boundary issue if the .claude-flow directory permissions are not properly restricted.\"\n    }\n  ],\n  \"riskScore\": 72,\n  \"recommendations\": [\n    \"CRITICAL: Immediately revoke the exposed ",
+  "rawOutputLength": 3799
+}

@@ -1,0 +1,140 @@
+{
+  "running": true,
+  "startedAt": "2026-05-21T04:28:16.726Z",
+  "workers": {
+    "map": {
+      "runCount": 8,
+      "successCount": 8,
+      "failureCount": 0,
+      "averageDurationMs": 1.125,
+      "isRunning": false,
+      "nextRun": "2026-05-21T06:24:16.217Z",
+      "lastStartedAt": "2026-05-21T06:09:16.216Z",
+      "lastRun": "2026-05-21T06:09:16.217Z"
+    },
+    "audit": {
+      "runCount": 11,
+      "successCount": 11,
+      "failureCount": 0,
+      "averageDurationMs": 33998.545454545456,
+      "isRunning": false,
+      "nextRun": "2026-05-21T06:22:34.861Z",
+      "lastStartedAt": "2026-05-21T06:12:03.485Z",
+      "lastRun": "2026-05-21T06:12:34.860Z"
+    },
+    "optimize": {
+      "runCount": 8,
+      "successCount": 8,
+      "failureCount": 0,
+      "averageDurationMs": 62743.75,
+      "isRunning": false,
+      "nextRun": "2026-05-21T06:21:00.521Z",
+      "lastStartedAt": "2026-05-21T06:20:22.271Z",
+      "lastRun": "2026-05-21T06:21:25.405Z"
+    },
+    "consolidate": {
+      "runCount": 4,
+      "successCount": 4,
+      "failureCount": 0,
+      "averageDurationMs": 0.75,
+      "isRunning": false,
+      "nextRun": "2026-05-21T06:30:38.948Z",
+      "lastStartedAt": "2026-05-21T06:00:38.946Z",
+      "lastRun": "2026-05-21T06:00:38.947Z"
+    },
+    "testgaps": {
+      "runCount": 6,
+      "successCount": 6,
+      "failureCount": 0,
+      "averageDurationMs": 78190.83333333333,
+      "isRunning": false,
+      "nextRun": "2026-05-21T06:39:58.344Z",
+      "lastStartedAt": "2026-05-21T06:18:07.839Z",
+      "lastRun": "2026-05-21T06:19:58.344Z"
+    },
+    "predict": {
+      "runCount": 0,
+      "successCount": 0,
+      "failureCount": 0,
+      "averageDurationMs": 0,
+      "isRunning": false
+    },
+    "document": {
+      "runCount": 0,
+      "successCount": 0,
+      "failureCount": 0,
+      "averageDurationMs": 0,
+      "isRunning": false
+    }
+  },
+  "config": {
+    "autoStart": false,
+    "logDir": "/home/gb_sa/projetos/freela/mineradora-hardstone/.claude-flow/logs",
+    "stateFile": "/home/gb_sa/projetos/freela/mineradora-hardstone/.claude-flow/daemon-state.json",
+    "maxConcurrent": 2,
+    "workerTimeoutMs": 960000,
+    "resourceThresholds": {
+      "maxCpuLoad": 3.2,
+      "minFreeMemoryPercent": 10
+    },
+    "workers": [
+      {
+        "type": "map",
+        "intervalMs": 900000,
+        "offsetMs": 0,
+        "priority": "normal",
+        "description": "Codebase mapping",
+        "enabled": true
+      },
+      {
+        "type": "audit",
+        "intervalMs": 600000,
+        "offsetMs": 120000,
+        "priority": "critical",
+        "description": "Security analysis",
+        "enabled": true
+      },
+      {
+        "type": "optimize",
+        "intervalMs": 900000,
+        "offsetMs": 240000,
+        "priority": "high",
+        "description": "Performance optimization",
+        "enabled": true
+      },
+      {
+        "type": "consolidate",
+        "intervalMs": 1800000,
+        "offsetMs": 360000,
+        "priority": "low",
+        "description": "Memory consolidation",
+        "enabled": true
+      },
+      {
+        "type": "testgaps",
+        "intervalMs": 1200000,
+        "offsetMs": 480000,
+        "priority": "normal",
+        "description": "Test coverage analysis",
+        "enabled": true
+      },
+      {
+        "type": "predict",
+        "intervalMs": 600000,
+        "offsetMs": 0,
+        "priority": "low",
+        "description": "Predictive preloading",
+        "enabled": false
+      },
+      {
+        "type": "document",
+        "intervalMs": 3600000,
+        "offsetMs": 0,
+        "priority": "low",
+        "description": "Auto-documentation",
+        "enabled": false
+      }
+    ]
+  },
+  "savedAt": "2026-05-21T06:21:25.406Z"
+}

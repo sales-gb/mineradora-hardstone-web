@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-05-21T06:09:16.217Z",
+  "projectRoot": "/home/gb_sa/projetos/freela/mineradora-hardstone",
+  "structure": {
+    "hasPackageJson": true,
+    "hasTsConfig": true,
+    "hasClaudeConfig": true,
+    "hasClaudeFlow": true
+  },
+  "scannedAt": 1779343756217
+}
