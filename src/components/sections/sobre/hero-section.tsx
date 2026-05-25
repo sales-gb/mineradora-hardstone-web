@@ -16,7 +16,7 @@ const PILLS = [
 export function HeroSection() {
   return (
     <section
-      className="relative w-full h-dvh overflow-hidden flex items-end"
+      className="relative w-full min-h-dvh overflow-hidden flex items-end"
       aria-label="Sobre a Hardstone"
     >
       {/* Background image */}

@@ -81,6 +81,16 @@ const IMAGES: GalleryImage[] = [
 
 type FilterKey = "all" | "lavra" | "logistica";
 
+function galCountClass(n: number) {
+  return n <= 5 ? `gal--${n}` : "";
+}
+
+function getSizes(index: number, total: number) {
+  if (index === 0 && total >= 4) return "(max-width: 600px) 100vw, (max-width: 1000px) 100vw, 66vw";
+  if (index === 3 && total === 4) return "100vw";
+  return "(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw";
+}
+
 const FILTERS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "Tudo" },
   { key: "lavra", label: "Lavra & Frentes" },
@@ -143,7 +153,7 @@ export function GallerySection() {
           </div>
 
           {/* Masonry */}
-          <div className="gal" role="list" aria-label="Imagens da galeria">
+          <div className={`gal ${galCountClass(filtered.length)}`} role="list" aria-label="Imagens da galeria">
             {filtered.map((img, index) => (
               <div
                 key={img.src}
@@ -157,8 +167,7 @@ export function GallerySection() {
                   alt={img.alt}
                   width={img.imgWidth}
                   height={img.imgHeight}
-                  className="w-full h-auto"
-                  sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                  sizes={getSizes(index, filtered.length)}
                 />
                 <div className="gal__overlay" aria-hidden="true">
                   <div className="gal__caption">

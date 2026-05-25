@@ -1104,12 +1104,40 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .gal__filter { font-family: var(--ff-sans); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 8px 16px; border: 1px solid var(--hs-line-strong); color: var(--hs-ink-soft); border-radius: 999px; cursor: pointer; transition: all 280ms var(--ease-out); }
 .gal__filter:hover { color: var(--hs-green); border-color: var(--hs-gold-line); }
 .gal__filter[aria-pressed="true"] { background: var(--hs-green); color: var(--hs-cream); border-color: var(--hs-green); }
-.gal { column-count: 3; column-gap: 16px; }
-@media (max-width: 1000px) { .gal { column-count: 2; } }
-@media (max-width: 600px) { .gal { column-count: 1; } }
-.gal__item { display: block; width: 100%; margin: 0 0 16px 0; break-inside: avoid; position: relative; overflow: hidden; cursor: pointer; }
-.gal__item img { width: 100%; height: auto; display: block; transition: transform 700ms var(--ease-out); }
+/* Gallery grid — base (auto-flow fallback for any count) */
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 280px; gap: 10px; }
+.gal__item { position: relative; overflow: hidden; cursor: pointer; }
+.gal__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms var(--ease-out); }
 .gal__item:hover img { transform: scale(1.03); }
+
+/* Masonry layouts — desktop only (min-width: 1001px avoids media-query fights) */
+@media (min-width: 1001px) {
+  /* 5 images: big landscape (cols1-2) + very tall portrait (col3) + 3 accents */
+  .gal--5 { grid-template-rows: 260px 260px 190px 190px; }
+  .gal--5 .gal__item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; }
+  .gal--5 .gal__item:nth-child(2) { grid-column: 3;     grid-row: 1 / 5; }
+  .gal--5 .gal__item:nth-child(3) { grid-column: 1;     grid-row: 3 / 5; }
+  .gal--5 .gal__item:nth-child(4) { grid-column: 2;     grid-row: 3;     }
+  .gal--5 .gal__item:nth-child(5) { grid-column: 2;     grid-row: 4;     }
+
+  /* 4 images: big landscape + 2 stack + wide panoramic */
+  .gal--4 { grid-template-rows: 240px 240px 180px; }
+  .gal--4 .gal__item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; }
+  .gal--4 .gal__item:nth-child(2) { grid-column: 3;     grid-row: 1;     }
+  .gal--4 .gal__item:nth-child(3) { grid-column: 3;     grid-row: 2;     }
+  .gal--4 .gal__item:nth-child(4) { grid-column: 1 / -1; grid-row: 3;   }
+
+  /* 1 image: full-width hero */
+  .gal--1 { grid-template-rows: 440px; }
+  .gal--1 .gal__item { grid-column: 1 / -1; }
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .gal { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 300px; }
+}
+/* Mobile */
+@media (max-width: 600px) { .gal { grid-template-columns: 1fr; grid-auto-rows: 260px; } }
 .gal__overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 18px; background: linear-gradient(to top, rgba(15, 36, 25, 0.72) 0%, transparent 55%); opacity: 0; transition: opacity 400ms var(--ease-out); }
 .gal__item:hover .gal__overlay { opacity: 1; }
 .gal__caption { font-family: var(--ff-sans); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(240, 208, 128, 0.85); }
@@ -1299,6 +1327,67 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .legal__sec { margin-bottom: 56px; }
 .legal__sec h2 { font-family: var(--ff-serif); font-size: clamp(24px, 2.4vw, 32px); color: var(--hs-green); margin: 0 0 16px; letter-spacing: -0.01em; }
 .legal__sec p { font-family: var(--ff-serif); font-size: 17px; line-height: 1.7; color: var(--hs-ink); max-width: 64ch; margin: 0 0 16px; }
+
+/* ============================================================
+   MOBILE HEADER & MENU — ≤ 768px / ≤ 900px
+   ============================================================ */
+
+/* Esconde CTA de investidores; reduz logo */
+@media (max-width: 768px) {
+  .hd__cta { display: none; }
+  .hd__logoMark { width: 26px; }
+  .hd__logoWord { font-size: 13px; }
+  .hd__logoWord small { font-size: 7px; letter-spacing: 0.26em; }
+}
+
+/* Menu: permite scroll, reduz tamanho dos itens */
+@media (max-width: 900px) {
+  .menu { overflow-y: auto; overscroll-behavior: contain; }
+  .menu__nav-name { font-size: clamp(26px, 5.5vw, 44px); }
+  .menu__nav li { padding: 12px 0; gap: 14px; }
+  .menu__contact { font-size: 17px; }
+}
+
+@media (max-width: 480px) {
+  .menu__nav-name { font-size: 24px; }
+  .menu__nav li { padding: 10px 0; gap: 8px; }
+  .menu__nav-arr { display: none; }
+  .menu__contact { font-size: 15px; }
+  .menu__close em { display: none; }
+  .menu__close { padding: 10px 14px 10px 34px; }
+}
+
+/* ============================================================
+   MOBILE — CONTENT FIXES
+   ============================================================ */
+
+/* Disable sticky sidebars / TOC on mobile so they don't overlap content */
+@media (max-width: 900px) {
+  .about__story-side { position: relative; top: auto; }
+  .ct__side { position: relative; top: auto; }
+  .cert-aside { position: relative; top: auto; }
+}
+@media (max-width: 800px) {
+  .legal__toc { position: relative; top: auto; }
+}
+
+/* Gold price chart: prevent horizontal overflow on small screens */
+@media (max-width: 600px) {
+  .cot__chart { padding: 18px; }
+  .cot__chartHd { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cot__svg { height: 200px; }
+  .cot__legend { grid-template-columns: repeat(2, 1fr); }
+  /* Certifications: compact row, no year, no translateX overflow */
+  .cert { grid-template-columns: 64px 1fr; gap: 12px; }
+  .cert__year { display: none; }
+  .cert:hover, .cert--active { transform: none; }
+  /* Dandara stats: stack vertically */
+  .dan-stats { grid-template-columns: 1fr; }
+  /* Blockchain: reduce node layout for narrow screens */
+  .bc__chain { padding: 24px 0; }
+  .bc__node { grid-template-columns: 44px 1fr; gap: 14px; padding: 14px 16px; }
+  .bc__node-status { display: none; }
+}
 
 /* ============================================================
    SMALL MOBILE — ≤ 375px

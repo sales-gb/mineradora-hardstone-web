@@ -115,7 +115,7 @@ export function FrentesSection() {
         {/* Table header */}
         <motion.div
           className={cn(
-            "grid grid-cols-[56px_1fr_120px_100px]",
+            "grid grid-cols-[40px_1fr_80px]",
             "md:grid-cols-[80px_1fr_160px_120px]",
             "gap-4 px-4 pb-4",
             "border-b border-[rgba(255,255,255,0.1)]",
@@ -125,10 +125,13 @@ export function FrentesSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: EASE }}
         >
-          {["UF", "Nome da frente", "Tipo", "Cap."].map((col) => (
+          {["UF", "Nome da frente", "Tipo", "Cap."].map((col, i) => (
             <span
               key={col}
-              className="text-[0.6rem] tracking-[0.22em] uppercase font-sans text-[rgba(255,255,255,0.3)]"
+              className={cn(
+                "text-[0.6rem] tracking-[0.22em] uppercase font-sans text-[rgba(255,255,255,0.3)]",
+                i === 3 && "hidden md:block",
+              )}
             >
               {col}
             </span>
@@ -142,7 +145,7 @@ export function FrentesSection() {
               key={`${frente.estado}-${frente.nome}`}
               className={cn(
                 "cv-item",
-                "grid grid-cols-[56px_1fr_120px_100px]",
+                "grid grid-cols-[40px_1fr_80px]",
                 "md:grid-cols-[80px_1fr_160px_120px]",
                 "gap-4 px-4 py-5",
                 "border-b border-[rgba(255,255,255,0.1)]",
@@ -187,7 +190,7 @@ export function FrentesSection() {
               </span>
 
               {/* Capacity */}
-              <span className="font-sans text-sm text-[rgba(249,246,239,0.6)]">
+              <span className="hidden md:block font-sans text-sm text-[rgba(249,246,239,0.6)]">
                 {frente.capacidade}
               </span>
             </motion.div>

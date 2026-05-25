@@ -17,7 +17,7 @@ const METADATA = [
 export function HeroSection() {
   return (
     <section
-      className="relative w-full h-dvh overflow-hidden flex items-end"
+      className="relative w-full min-h-dvh overflow-hidden flex items-end"
       aria-label="Operações Hardstone"
     >
       {/* Background image */}
@@ -76,20 +76,17 @@ export function HeroSection() {
 
         {/* Metadata bar */}
         <motion.div
-          className="flex flex-wrap gap-0 border border-[rgba(240,208,128,0.3)] w-fit"
+          className="grid grid-cols-2 sm:flex border border-[rgba(240,208,128,0.3)] w-full sm:w-fit gap-px bg-[rgba(240,208,128,0.22)]"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
         >
-          {METADATA.map(({ value, label }, i) => (
+          {METADATA.map(({ value, label }) => (
             <div
               key={label}
               className={cn(
                 "flex flex-col",
                 "px-6 py-4",
-                i < METADATA.length - 1
-                  ? "border-r border-[rgba(240,208,128,0.22)]"
-                  : "",
                 "bg-[rgba(15,36,25,0.65)]",
               )}
             >
